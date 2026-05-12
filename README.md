@@ -1,4 +1,4 @@
-# Academic Research Skills for Claude Code
+# Academic Research Skills for Claude Code and Codex
 
 [![Version](https://img.shields.io/badge/version-v3.7.0-blue)](https://github.com/Imbad0202/academic-research-skills/releases/tag/v3.7.0)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
@@ -6,7 +6,7 @@
 
 [繁體中文版](README.zh-TW.md)
 
-A comprehensive suite of Claude Code skills for academic research, covering the full pipeline from research to publication.
+A comprehensive suite of Claude Code and Codex skills for academic research, covering the full pipeline from research to publication.
 
 **Install in 30 seconds** (Claude Code CLI / VS Code / JetBrains, v3.7.0+):
 
@@ -54,9 +54,18 @@ The architecture doc supersedes the sprawling pipeline description that used to 
 
 **Verify it works:** run `/ars-plan` and describe a paper you're working on — ARS will start a Socratic dialogue to map out chapter structure. For a single-shot test instead, try `/ars-lit-review "your topic"`.
 
-**👉 [docs/SETUP.md](docs/SETUP.md)** — full guide: install Claude Code, set up API keys, optional Pandoc/tectonic for DOCX/PDF, cross-model verification (`ARS_CROSS_MODEL`), and five installation methods (Plugin, project skills, global skills, claude.ai Project, repo-cloned).
+**Codex CLI install:**
 
-**Using Codex CLI?** Install the sibling distribution instead: [`Imbad0202/academic-research-skills-codex`](https://github.com/Imbad0202/academic-research-skills-codex) — same workflow content, Codex-native packaging as a single `$academic-research-suite` skill with `ars-*` aliases.
+```bash
+git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-research-skills
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+ln -s ~/academic-research-skills/codex-skills/academic-research-suite \
+  "${CODEX_HOME:-$HOME/.codex}/skills/academic-research-suite"
+```
+
+Restart Codex, then invoke `$academic-research-suite` or use `ars-*` aliases such as `ars-plan`, `ars-full`, `ars-review`, and `ars-revision`. The repo also ships `.codex-plugin/plugin.json` plus `.agents/plugins/marketplace.json` for Codex plugin publishing.
+
+**👉 [docs/SETUP.md](docs/SETUP.md)** — full guide: install Claude Code or Codex, set up API keys, optional Pandoc/tectonic for DOCX/PDF, cross-model verification (`ARS_CROSS_MODEL`), and supported installation methods.
 
 ## Performance & cost
 

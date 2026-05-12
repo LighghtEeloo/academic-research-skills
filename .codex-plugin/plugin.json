@@ -1,0 +1,43 @@
+{
+  "name": "academic-research-skills",
+  "version": "3.7.0",
+  "description": "Academic Research Skills for Codex: a compact router skill for research, paper writing, peer review, revision, integrity checks, and full research-to-publication workflows.",
+  "author": {
+    "name": "Cheng-I Wu",
+    "url": "https://github.com/Imbad0202"
+  },
+  "homepage": "https://github.com/Imbad0202/academic-research-skills",
+  "repository": "https://github.com/Imbad0202/academic-research-skills",
+  "license": "CC-BY-NC-4.0",
+  "keywords": [
+    "academic",
+    "research",
+    "writing",
+    "review",
+    "literature-review",
+    "systematic-review",
+    "peer-review",
+    "codex-skill"
+  ],
+  "skills": "./codex-skills/",
+  "interface": {
+    "displayName": "Academic Research Skills",
+    "shortDescription": "Research, writing, review, and revision workflows",
+    "longDescription": "Codex-native entrypoint for Academic Research Skills. Routes user requests into concise research, paper-writing, peer-review, revision, integrity-check, citation-check, disclosure, formatting, and full pipeline workflows while preserving the repository's existing Claude Code skill files as detailed protocol references.",
+    "developerName": "Cheng-I Wu",
+    "category": "Research",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://github.com/Imbad0202/academic-research-skills",
+    "defaultPrompt": [
+      "Use Academic Research Skills to plan a paper from a rough idea.",
+      "Use Academic Research Skills to review a manuscript.",
+      "Use Academic Research Skills to run a full research-to-paper workflow."
+    ],
+    "brandColor": "#2563EB",
+    "screenshots": []
+  }
+}

@@ -191,7 +191,30 @@ Claude 會在 `<install-root>/<skill-name>/SKILL.md` 尋找 skills。這個 repo
 **Plugin 平台支援範圍：**
 - ✅ Claude Code CLI / VS Code extension / JetBrains extension — 完整支援
 - ❌ claude.ai 網頁版 / Claude for Work / Anthropic API 直呼 — 不支援 plugin，請改用方法一 / 二 / 三
-- ➡️ Codex CLI — 改裝姊妹版 [`Imbad0202/academic-research-skills-codex`](https://github.com/Imbad0202/academic-research-skills-codex)（同一套 workflow 內容、Codex 原生包裝）
+- ➡️ Codex CLI — 請用下方方法零 C。Codex 使用單一精簡的 `$academic-research-suite` router skill，按需載入這個 repo 內的詳細協定。
+
+### 方法零 C：Codex CLI skill 安裝
+
+Codex 會在 `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>/SKILL.md` 尋找 skills。這個 repo 內建 Codex 原生 router skill：`codex-skills/academic-research-suite/`。
+
+```bash
+git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-research-skills
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+ln -s ~/academic-research-skills/codex-skills/academic-research-suite \
+  "${CODEX_HOME:-$HOME/.codex}/skills/academic-research-suite"
+```
+
+安裝後請重啟 Codex。可明確呼叫 `$academic-research-suite`，也可以自然描述任務並使用 `ars-plan`、`ars-full`、`ars-review`、`ars-revision`、`ars-citation-check`、`ars-format-convert` 等 alias。
+
+若不想使用 symlink，也可以複製資料夾：
+
+```bash
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+cp -R ~/academic-research-skills/codex-skills/academic-research-suite \
+  "${CODEX_HOME:-$HOME/.codex}/skills/academic-research-suite"
+```
+
+`.codex-plugin/plugin.json` 也提供給支援 plugin packaging 的 Codex 環境使用；repo-local marketplace catalog 位於 `.agents/plugins/marketplace.json`。`.claude-plugin/`、`commands/`、`agents/`、`hooks/` 仍是 Claude 專用 surface。
 
 ### 方法一：作為專案 Skills（推薦）
 

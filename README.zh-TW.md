@@ -1,4 +1,4 @@
-# Academic Research Skills for Claude Code
+# Academic Research Skills for Claude Code and Codex
 
 [![Version](https://img.shields.io/badge/version-v3.7.0-blue)](https://github.com/Imbad0202/academic-research-skills/releases/tag/v3.7.0)
 [![License: CC BY-NC 4.0](https://img.shields.io/badge/license-CC%20BY--NC%204.0-lightgrey)](https://creativecommons.org/licenses/by-nc/4.0/)
@@ -6,7 +6,7 @@
 
 [English](README.md)
 
-一套完整的學術研究 Claude Code 技能包，涵蓋從研究到論文出版的全流程。
+一套完整的學術研究 Claude Code / Codex 技能包，涵蓋從研究到論文出版的全流程。
 
 **30 秒安裝**（Claude Code CLI / VS Code / JetBrains，v3.7.0+）：
 
@@ -54,9 +54,18 @@ v3.3 的靈感來自 [**PaperOrchestra**](https://arxiv.org/abs/2604.05018)（So
 
 **驗證可用：** 跑 `/ars-plan` 並描述你正在寫的論文，ARS 會用蘇格拉底對話幫你規劃章節結構。想要單次測試的話改跑 `/ars-lit-review "你的主題"`。
 
-**👉 [docs/SETUP.zh-TW.md](docs/SETUP.zh-TW.md)** — 完整指南：安裝 Claude Code、設定 API key、選用的 Pandoc/tectonic（DOCX/PDF）、跨模型驗證（`ARS_CROSS_MODEL`），以及五種安裝方式（Plugin、專案 skills、全域 skills、claude.ai Project、repo clone）。
+**Codex CLI 安裝：**
 
-**用 Codex CLI？** 請改裝姊妹版：[`Imbad0202/academic-research-skills-codex`](https://github.com/Imbad0202/academic-research-skills-codex)。同一套 workflow 內容，Codex 原生包裝為單一 `$academic-research-suite` skill，提供 `ars-*` 別名。
+```bash
+git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-research-skills
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+ln -s ~/academic-research-skills/codex-skills/academic-research-suite \
+  "${CODEX_HOME:-$HOME/.codex}/skills/academic-research-suite"
+```
+
+重啟 Codex 後，可用 `$academic-research-suite`，或直接用 `ars-plan`、`ars-full`、`ars-review`、`ars-revision` 等 `ars-*` alias。Repo 也包含 `.codex-plugin/plugin.json` 與 `.agents/plugins/marketplace.json`，供 Codex plugin publishing 使用。
+
+**👉 [docs/SETUP.zh-TW.md](docs/SETUP.zh-TW.md)** — 完整指南：安裝 Claude Code 或 Codex、設定 API key、選用的 Pandoc/tectonic（DOCX/PDF）、跨模型驗證（`ARS_CROSS_MODEL`），以及支援的安裝方式。
 
 ## 效能與費用
 

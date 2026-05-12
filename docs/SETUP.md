@@ -191,7 +191,30 @@ The four skills (`deep-research`, `academic-paper`, `academic-paper-reviewer`, `
 **Plugin platform scope:**
 - ✅ Claude Code CLI / VS Code extension / JetBrains extension — full support
 - ❌ claude.ai web / Claude for Work / Anthropic API direct calls — plugins not supported; use Method 1 / 2 / 3 below
-- ➡️ Codex CLI — install the sibling distribution [`Imbad0202/academic-research-skills-codex`](https://github.com/Imbad0202/academic-research-skills-codex) (same workflow content, Codex-native packaging)
+- ➡️ Codex CLI — use Method 0C below. Codex uses one compact `$academic-research-suite` router skill that loads these detailed repo protocols lazily.
+
+### Method 0C: Codex CLI skill install
+
+Codex discovers skills at `${CODEX_HOME:-$HOME/.codex}/skills/<skill-name>/SKILL.md`. This repo ships a Codex-native router skill at `codex-skills/academic-research-suite/`.
+
+```bash
+git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-research-skills
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+ln -s ~/academic-research-skills/codex-skills/academic-research-suite \
+  "${CODEX_HOME:-$HOME/.codex}/skills/academic-research-suite"
+```
+
+Restart Codex after installing. Invoke the skill explicitly as `$academic-research-suite`, or describe the task naturally using aliases such as `ars-plan`, `ars-full`, `ars-review`, `ars-revision`, `ars-citation-check`, and `ars-format-convert`.
+
+For copy-based installation instead of symlinks:
+
+```bash
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+cp -R ~/academic-research-skills/codex-skills/academic-research-suite \
+  "${CODEX_HOME:-$HOME/.codex}/skills/academic-research-suite"
+```
+
+Codex plugin metadata also exists at `.codex-plugin/plugin.json`, with a repository-local marketplace catalog at `.agents/plugins/marketplace.json` for plugin-capable Codex environments. The Claude plugin files under `.claude-plugin/`, `commands/`, `agents/`, and `hooks/` remain Claude-specific.
 
 ### Method 1: As project skills (recommended)
 

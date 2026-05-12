@@ -4,6 +4,8 @@ Get from zero to your first AI-assisted research in 3 steps.
 
 ## Step 1: Install
 
+### Claude Code
+
 ```bash
 # Install Claude Code
 curl -fsSL https://claude.ai/install.sh | bash
@@ -22,15 +24,28 @@ ln -s ~/academic-research-skills/academic-pipeline .claude/skills/academic-pipel
 
 Each skill must sit at `.claude/skills/<skill-name>/SKILL.md` for Claude Code to discover it. See [docs/SETUP.md](docs/SETUP.md) for the copy-based alternative (Option B) and other installation methods (global `~/.claude/skills/`, Cowork, claude.ai).
 
+### Codex CLI
+
+```bash
+git clone https://github.com/Imbad0202/academic-research-skills.git ~/academic-research-skills
+mkdir -p "${CODEX_HOME:-$HOME/.codex}/skills"
+ln -s ~/academic-research-skills/codex-skills/academic-research-suite \
+  "${CODEX_HOME:-$HOME/.codex}/skills/academic-research-suite"
+```
+
+Restart Codex after installing. The Codex entrypoint is `$academic-research-suite`; it also recognizes `ars-*` aliases such as `ars-plan`, `ars-full`, `ars-review`, and `ars-revision`.
+
 ## Step 2: Launch
 
 ```bash
 claude
 ```
 
+For Codex, launch or restart your normal Codex session instead.
+
 ## Step 3: Start researching
 
-Tell Claude what you want to do. It will automatically pick the right skill and mode.
+Tell Claude or Codex what you want to do. It will automatically pick the right skill and mode.
 
 ### Example: Guided research (Socratic mode)
 
@@ -39,7 +54,7 @@ You: "I have a vague idea about AI's impact on higher education quality assuranc
       but I'm not sure how to frame the research question. Can you guide me?"
 ```
 
-Claude will enter Socratic mode — asking questions to help you clarify your thinking, not giving you answers directly. After 5-15 rounds of dialogue, you'll have a focused research question and methodology direction.
+ARS will enter Socratic mode — asking questions to help you clarify your thinking, not giving you answers directly. After 5-15 rounds of dialogue, you'll have a focused research question and methodology direction.
 
 ### Example: Write a paper
 

@@ -1,0 +1,7 @@
+interface:
+  display_name: "Academic Research Suite"
+  short_description: "Research, writing, review, and revision workflows"
+  default_prompt: "Use $academic-research-suite to plan, review, or revise an academic paper."
+
+policy:
+  allow_implicit_invocation: true
